@@ -1,0 +1,29 @@
+.card {
+  --bg: #0d0d0f; --line: #222226; --text: #f4f4f2; --muted: #8b8b90;
+  --us: #ece6db; --them: #2a2a2e; --ok-bg: #0f241a; --ok-line: #1f4a33; --ok: #8fe0b0;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  padding: 28px;
+  color: var(--text);
+}
+.card[data-theme="light"] {
+  --bg: #fbf9f5; --line: #ddd6ca; --text: #121212; --muted: #6d6a64;
+  --us: #121212; --them: #e2dbcf; --ok-bg: #e7f2ea; --ok-line: #b9dcc4; --ok: #1d6b3f;
+}
+.route { display: flex; flex-wrap: wrap; gap: 8px; font-weight: 600; font-size: 15px; }
+.arrow { color: var(--muted); }
+.meta { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.label { color: var(--muted); font-size: 15px; margin-top: 24px; }
+.price { font-size: clamp(56px, 8vw, 84px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; margin: 6px 0 22px; }
+.bars { list-style: none; display: grid; gap: 14px; }
+.bars li { display: grid; grid-template-columns: 52px 1fr 52px; align-items: center; gap: 14px; font-size: 15px; }
+.track { height: 10px; border-radius: 99px; }
+.fill, .fillUs { display: block; height: 100%; border-radius: 99px; background: var(--them); }
+.fillUs { background: var(--us); }
+.amt { text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.save {
+  margin-top: 22px; padding: 14px 18px; border-radius: 16px;
+  background: var(--ok-bg); border: 1px solid var(--ok-line); color: var(--ok); font-size: 15px;
+}
+.note { margin-top: 14px; font-size: 12px; color: var(--muted); }
