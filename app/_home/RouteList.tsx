@@ -48,9 +48,12 @@ export function RouteList() {
 
   useEffect(() => {
     if (held || !visible || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const t = setInterval(() => setActive((i) => (i + 1) % routes.length), 3400);
+    const t = setInterval(() => setActive((i) => (i + 1) % routes.length), 6500);
     return () => clearInterval(t);
   }, [held, visible]);
+
+  // The page-wide map (LiveMap) shows the same route on real roads.
+  useEffect(() => { dispatchEvent(new CustomEvent("mob:route", { detail: active })); }, [active]);
 
   const leg = legs[active];
   const d = curve(leg);
@@ -58,7 +61,8 @@ export function RouteList() {
 
   return (
     <div className={s.explorer} ref={ref}>
-      <div className={s.map} data-reveal>
+      <div className={s.mapCol}>
+      <div className={s.map}>
         <svg viewBox="0 0 640 600" aria-hidden>
           <path d={`${coast}V600Z`} className={s.mapWater} />
           <path d={river} className={s.mapRiver} />
@@ -77,6 +81,10 @@ export function RouteList() {
             </g>
           ))}
         </svg>
+      </div>
+      <div className={s.routeNotes}>
+        {routes.map((r, i) => <p key={r.name} data-on={i === active || undefined}>{r.text}</p>)}
+      </div>
       </div>
       <ul className={s.routes} onMouseLeave={() => setHeld(false)} onBlur={() => setHeld(false)}>
         {routes.map((r, i) => (

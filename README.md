@@ -45,6 +45,13 @@ structured data Google reads. `/sitemap.xml` and `/robots.txt` are generated.
 - `app/api/quote/route.ts`: the quote form posts here. Payload fields: name, phone, pickup,
   dropoff, when, vehicle, trip, hours, passengers, source, receivedAt.
 
+## Live map
+
+`app/_home/LiveMap.tsx` draws the animated city map behind the whole page. It loads after the page and
+uses MapLibre with free OpenFreeMap tiles: no key or billing, but keep the credit line in the corner.
+Edit `STOPS` to change the hero cities. `lib/roadLegs.ts` holds the road shapes, in the same order as
+`routes` in `lib/seo.ts`. Remove `<LiveMap />` from `app/page.tsx` to go back to the photos.
+
 ## Photos
 
 Main page photos are from Unsplash (free to use under the Unsplash License), saved in

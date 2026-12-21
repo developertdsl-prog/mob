@@ -25,14 +25,14 @@ export const seo = {
 const PHL = "Philadelphia International Airport (PHL)";
 
 export const routes = [
-  { name: "PHL airport car service", note: "Every terminal, A through F", pickup: "", dropoff: PHL },
-  { name: "Philadelphia to New York", note: "About 95 miles · 2 hours", pickup: "Philadelphia, PA", dropoff: "Midtown Manhattan, New York" },
-  { name: "New York to Philadelphia", note: "Manhattan, Brooklyn and Queens", pickup: "Midtown Manhattan, New York", dropoff: "Philadelphia, PA" },
-  { name: "Philadelphia to Newark Airport (EWR)", note: "About 85 miles · 1½ to 2 hours", pickup: "Philadelphia, PA", dropoff: "Newark Airport (EWR)" },
-  { name: "Philadelphia to JFK and LaGuardia", note: "About 110 miles · 2 to 3 hours", pickup: "Philadelphia, PA", dropoff: "JFK Airport" },
-  { name: "Wilmington, Delaware to PHL", note: "About 20 miles · 25 to 35 minutes", pickup: "Wilmington, DE", dropoff: PHL },
-  { name: "Philadelphia to Princeton, NJ", note: "About 45 miles · 1 hour", pickup: "Philadelphia, PA", dropoff: "Princeton, NJ" },
-  { name: "Philadelphia to Atlantic City", note: "About 60 miles · 1 hour 15 minutes", pickup: "Philadelphia, PA", dropoff: "Atlantic City, NJ" },
+  { name: "PHL airport car service", note: "Every terminal, A through F", text: "PHL airport car service from Center City runs about 9 miles, usually 20 minutes. Add your flight number and we watch for delays.", pickup: "", dropoff: PHL },
+  { name: "Philadelphia to New York", note: "About 95 miles · 2 hours", text: "Our Philadelphia to New York car service usually takes I-95 and the New Jersey Turnpike, then the Lincoln Tunnel into Midtown Manhattan.", pickup: "Philadelphia, PA", dropoff: "Midtown Manhattan, New York" },
+  { name: "New York to Philadelphia", note: "Manhattan, Brooklyn and Queens", text: "New York to Philadelphia by black car: picked up at your door in the city, then the Turnpike and I-95 straight to Center City.", pickup: "Midtown Manhattan, New York", dropoff: "Philadelphia, PA" },
+  { name: "Philadelphia to Newark Airport (EWR)", note: "About 85 miles · 1½ to 2 hours", text: "A private car from Philadelphia to Newark Airport, mostly on I-95, dropped at your terminal with tolls already in the price.", pickup: "Philadelphia, PA", dropoff: "Newark Airport (EWR)" },
+  { name: "Philadelphia to JFK and LaGuardia", note: "About 110 miles · 2 to 3 hours", text: "Car service from Philadelphia to JFK usually crosses Staten Island and follows the Belt Parkway. We drive to LaGuardia too.", pickup: "Philadelphia, PA", dropoff: "JFK Airport" },
+  { name: "Wilmington, Delaware to PHL", note: "About 20 miles · 25 to 35 minutes", text: "Delaware to Philadelphia Airport car service: straight up I-95 from Wilmington to your terminal at PHL.", pickup: "Wilmington, DE", dropoff: PHL },
+  { name: "Philadelphia to Princeton, NJ", note: "About 45 miles · 1 hour", text: "Philadelphia to Princeton car service by I-95 and Route 1, for campus visits, meetings and events.", pickup: "Philadelphia, PA", dropoff: "Princeton, NJ" },
+  { name: "Philadelphia to Atlantic City", note: "About 60 miles · 1 hour 15 minutes", text: "Philadelphia to Atlantic City car service, most of it on the Atlantic City Expressway. Book one way, or keep the car by the hour.", pickup: "Philadelphia, PA", dropoff: "Atlantic City, NJ" },
 ];
 
 export const areas = [
@@ -54,7 +54,7 @@ export const faq = [
 ];
 
 const airport = (name: string, iataCode: string) => ({ "@type": "Airport", name, iataCode });
-const service = (name: string) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, serviceType: "Black car service" } });
+const service = (name: string, description?: string) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name, description, serviceType: "Black car service", provider: { "@id": `${siteUrl}/#business` } } });
 // The placeholder number and email must not reach Google.
 const realPhone = !site.phone.includes("555-01");
 const realEmail = !site.email.endsWith("example.com");
@@ -84,7 +84,7 @@ export const jsonLd = {
         airport("John F. Kennedy International Airport", "JFK"),
         airport("LaGuardia Airport", "LGA"),
       ],
-      makesOffer: [...routes.map((r) => service(r.name)), service("Hourly chauffeur service in Philadelphia")],
+      makesOffer: [...routes.map((r) => service(r.name, r.text)), service("Hourly chauffeur service in Philadelphia")],
     },
     { "@type": "WebSite", "@id": `${siteUrl}/#website`, url: `${siteUrl}/`, name: site.name, publisher: { "@id": `${siteUrl}/#business` } },
     {

@@ -6,6 +6,7 @@ import { exampleQuote as q, site } from "@/lib/site";
 import { areas, faq, jsonLd } from "@/lib/seo";
 import { HeroSearch } from "./_home/HeroSearch";
 import { HowItWorks } from "./_home/HowItWorks";
+import { LiveMap, MapCredit, MapStop } from "./_home/LiveMap";
 import { Motion } from "./_home/Motion";
 import { RouteList } from "./_home/RouteList";
 import s from "./home.module.css";
@@ -72,6 +73,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
 
       <Motion />
+      <LiveMap />
       <header className={s.top}>
         <a href="#" className={s.brand} aria-label="Mob home">
           <Logo size={26} />
@@ -89,12 +91,14 @@ export default function Home() {
       </header>
 
       {/* HERO */}
-      <section className={s.hero}>
+      <section className={s.hero} data-scene="tour">
         <div className={s.photo} data-parallax>
           <Image src="/images/hero-model-y.jpg" alt="Black Tesla Model Y parked under lights at night" fill priority
             sizes="100vw" className={s.heroImg} />
         </div>
         <div className={s.heroShade} />
+        <MapStop />
+        <MapCredit />
 
         <div className={s.heroBody}>
           <p className={s.label}>PHL airport · New York · New Jersey · Delaware</p>
@@ -124,7 +128,7 @@ export default function Home() {
         <div className={s.head} data-reveal>
           <div>
             <p className={s.label}>The fleet</p>
-            <h2>Choose your car.</h2>
+            <h2>Choose your black car.</h2>
           </div>
           <p className={s.headNote}>Two cars, both kept spotless and driven by professionals.</p>
         </div>
@@ -147,16 +151,17 @@ export default function Home() {
       </section>
 
       {/* PRICING */}
-      <section id="pricing" className={s.pricing}>
+      <section id="pricing" className={s.pricing} data-scene="price">
         <div className={s.pricingImg}>
           <div className={s.photo} data-parallax>
             <Image src="/images/highway.jpg" alt="Black sedan on a highway at sunset" fill sizes="(max-width: 900px) 100vw, 60vw" />
           </div>
+          <p className={s.windowNote}><b>{q.from} → Philadelphia</b>{q.miles} miles, door to door</p>
         </div>
         <div className={s.pricingBody} data-reveal>
-          <p className={s.labelDark}>Pricing</p>
+          <p className={s.label}>Pricing</p>
           <h2>New York to Philadelphia. ${q.mob}.</h2>
-          <p className={s.bodyDark}>
+          <p className={s.bodyWide}>
             Same Black SUV, same trip: ${cheapest - q.mob} under Lyft and ${q.uber - q.mob} under Uber.
             Before every quote we check both apps and price 10% under the cheaper one.
           </p>
@@ -176,14 +181,14 @@ export default function Home() {
       </section>
 
       {/* EXPERIENCE */}
-      <section className={s.experience} data-pin>
+      <section className={s.experience} data-pin data-cover>
         <div className={s.expStick}>
           <Image src="/images/chauffeur.jpg" alt="Chauffeur driving, seen from the back seat" fill sizes="100vw"
             className={s.expImg} />
           <div className={s.expShade} />
           <div className={s.expBody}>
             <p className={s.label}>The ride</p>
-            <h2>Sit back.<br />We&apos;ve got the road.</h2>
+            <h2>Sit back.{" "}<br />We&apos;ve got the road.</h2>
             <dl>
               {ride.map((x) => (
                 <div key={x.t} data-pin-item><dt>{x.t}</dt><dd>{x.d}</dd></div>
@@ -199,7 +204,7 @@ export default function Home() {
       </section>
 
       {/* CITY */}
-      <section className={s.city}>
+      <section className={s.city} data-cover>
         <div className={s.photo} data-parallax>
           <Image src="/images/philly-city-hall.jpg" alt="Broad Street and City Hall, Philadelphia, at night" fill sizes="100vw"
             className={s.cityImg} />
@@ -207,7 +212,7 @@ export default function Home() {
         <div className={s.cityShade} />
         <div className={s.cityBody}>
           <p className={s.label}>Where we drive</p>
-          <h2>Philadelphia, New York<br />and everywhere between.</h2>
+          <h2>Philadelphia, New York{" "}<br />and everywhere between.</h2>
           <div className={s.services}>
             {services.map((x, i) => (
               <div key={x.t} data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties}><b>{x.t}</b><span>{x.d}</span></div>
@@ -221,16 +226,16 @@ export default function Home() {
         <div className={s.routesIn}>
           <div className={s.routesHead} data-reveal>
             <div>
-              <p className={s.labelDark}>Popular routes</p>
+              <p className={s.label}>Popular routes</p>
               <h2>Black car service from Philadelphia to New York, New Jersey and Delaware.</h2>
             </div>
-            <p className={s.bodyDark}>
+            <p className={s.bodyWide}>
               Ride to and from Philadelphia International Airport, across Center City and the suburbs, or
               further out to New York City, Newark, JFK and LaGuardia. Every trip is a black car with a
               professional driver, and tolls are already in your price.
             </p>
           </div>
-          <RouteList />
+          <div data-scene="routes"><RouteList /></div>
           <dl className={s.areas}>
             {areas.map((a, i) => (
               <div key={a.name} data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties}><dt>{a.name}</dt><dd>{a.places}</dd></div>
@@ -271,7 +276,7 @@ export default function Home() {
       </section>
 
       {/* FINAL */}
-      <section className={s.final}>
+      <section className={s.final} data-scene="final">
         <div className={s.photo} data-parallax>
           <Image src="/images/philly-skyline.jpg" alt="Philadelphia skyline at dusk with traffic light trails" fill sizes="100vw"
             className={s.finalImg} />
@@ -300,6 +305,7 @@ export default function Home() {
         </div>
         <div className={s.footBottom}>
           <span>Black car service · {site.city}, New York, New Jersey and Delaware</span>
+          <MapCredit />
           <span>© {new Date().getFullYear()} Mob</span>
         </div>
       </footer>
