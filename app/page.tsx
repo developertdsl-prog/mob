@@ -1,9 +1,16 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Logo } from "@/components/Logo";
 import { QuoteForm } from "@/components/QuoteForm";
 import { exampleQuote as q, site } from "@/lib/site";
+import { areas, faq, jsonLd } from "@/lib/seo";
 import { HeroSearch } from "./_home/HeroSearch";
+import { HowItWorks } from "./_home/HowItWorks";
+import { Motion } from "./_home/Motion";
+import { RouteList } from "./_home/RouteList";
 import s from "./home.module.css";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const cheapest = Math.min(q.uber, q.lyft);
 const bars = [
@@ -20,7 +27,7 @@ const fleet = [
     img: "/images/model-y-rear.jpg",
     pos: "50% 78%",
     text: "Silent, smooth and spotless. The everyday choice for city rides, dinners and airport runs.",
-    specs: ["All-electric", "Quiet cabin", "City & airport"],
+    specs: ["4 seats", "2 bags", "All-electric"],
   },
   {
     name: "Black SUV",
@@ -28,7 +35,7 @@ const fleet = [
     img: "/images/black-suv.jpg",
     pos: "40% 60%",
     text: "Room for the group and the luggage. Made for long distance, events and hourly bookings.",
-    specs: ["Extra space", "Luggage room", "Long distance"],
+    specs: ["6 seats", "5 bags", "Long distance"],
   },
 ];
 
@@ -39,41 +46,60 @@ const thread = [
   { me: false, text: "Booked for Friday, 2:00 pm. We'll text a live link when your driver sets off." },
 ];
 
+const promises = [
+  { t: "10%", count: 10, d: "under the cheapest app" },
+  { t: "Fixed", d: "price, agreed before pickup" },
+  { t: "Live", d: "driver tracking by text" },
+  { t: "Hourly", d: "or point to point" },
+];
+
+const ride = [
+  { t: "Professional drivers", d: "Experienced, discreet and on time. They know the city and the corridor." },
+  { t: "Live tracking", d: "A private link shows your car on the map from the moment it sets off." },
+  { t: "Clean, quiet cars", d: "Spotless inside and out, with a fare that never changes on the way." },
+];
+
 const services = [
   { t: "City rides", d: "Dinners, meetings and nights out across Philadelphia." },
-  { t: "Airport transfers", d: "To and from the airport, door to terminal, bags included." },
-  { t: "Long distance", d: "New York, the shore and anywhere along the corridor." },
-  { t: "By the hour", d: "Keep the car and driver for as long as you need." },
+  { t: "Airport transfers", d: "PHL, Newark, JFK and LaGuardia, timed to your flight." },
+  { t: "Long distance", d: "New York, New Jersey, Delaware and the Shore." },
+  { t: "By the hour", d: "Your own chauffeur for meetings, weddings and events." },
 ];
 
 export default function Home() {
   return (
     <div className={s.page}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+
+      <Motion />
+      <header className={s.top}>
+        <a href="#" className={s.brand} aria-label="Mob home">
+          <Logo size={26} />
+          <span>MOB</span>
+        </a>
+        <nav className={s.nav}>
+          <a href="#fleet">Fleet</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#routes">Routes</a>
+          <a href="#how">How it works</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+        <a href={site.phoneHref} className={s.topPhone}>{site.phone}</a>
+        <a href="#book" className={s.topBook}>Book a ride</a>
+      </header>
+
       {/* HERO */}
       <section className={s.hero}>
-        <Image src="/images/hero-model-y.jpg" alt="Black Tesla Model Y parked under lights at night" fill priority
-          sizes="100vw" className={s.heroImg} />
+        <div className={s.photo} data-parallax>
+          <Image src="/images/hero-model-y.jpg" alt="Black Tesla Model Y parked under lights at night" fill priority
+            sizes="100vw" className={s.heroImg} />
+        </div>
         <div className={s.heroShade} />
 
-        <header className={s.top}>
-          <a href="#" className={s.brand} aria-label="Mob home">
-            <Logo size={26} />
-            <span>MOB</span>
-          </a>
-          <nav className={s.nav}>
-            <a href="#fleet">Fleet</a>
-            <a href="#pricing">Pricing</a>
-            <a href="#how">How it works</a>
-            <a href="#book">Contact</a>
-          </nav>
-          <a href={site.phoneHref} className={s.topPhone}>{site.phone}</a>
-          <a href="#book" className={s.topBook}>Book a ride</a>
-        </header>
-
         <div className={s.heroBody}>
-          <p className={s.label}>Private chauffeur service · Philadelphia</p>
+          <p className={s.label}>PHL airport · New York · New Jersey · Delaware</p>
           <h1>
-            Arrive in a black car.
+            <span>Black car service in Philadelphia.</span>{" "}
             <span>Pay less than the app.</span>
           </h1>
           <p className={s.lede}>
@@ -86,15 +112,16 @@ export default function Home() {
 
       {/* PROMISES */}
       <section className={s.promises}>
-        <div><b>10%</b><span>under the cheapest app</span></div>
-        <div><b>Fixed</b><span>price, agreed before pickup</span></div>
-        <div><b>Live</b><span>driver tracking by text</span></div>
-        <div><b>Hourly</b><span>or point to point</span></div>
+        {promises.map((x, i) => (
+          <div key={x.t} data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties}>
+            <b data-count={x.count}>{x.t}</b><span>{x.d}</span>
+          </div>
+        ))}
       </section>
 
       {/* FLEET */}
       <section id="fleet" className={s.section}>
-        <div className={s.head}>
+        <div className={s.head} data-reveal>
           <div>
             <p className={s.label}>The fleet</p>
             <h2>Choose your car.</h2>
@@ -102,8 +129,8 @@ export default function Home() {
           <p className={s.headNote}>Two cars, both kept spotless and driven by professionals.</p>
         </div>
         <div className={s.fleet}>
-          {fleet.map((f) => (
-            <article key={f.name} className={s.car}>
+          {fleet.map((f, i) => (
+            <article key={f.name} className={s.car} data-reveal="wipe" style={{ "--d": `${i * 140}ms` } as React.CSSProperties}>
               <div className={s.carImg}>
                 <Image src={f.img} alt={f.name} fill sizes="(max-width: 900px) 100vw, 50vw" style={{ objectPosition: f.pos }} />
                 <span className={s.carTag}>{f.tag}</span>
@@ -122,19 +149,21 @@ export default function Home() {
       {/* PRICING */}
       <section id="pricing" className={s.pricing}>
         <div className={s.pricingImg}>
-          <Image src="/images/highway.jpg" alt="Black sedan on a highway at sunset" fill sizes="(max-width: 900px) 100vw, 50vw" />
+          <div className={s.photo} data-parallax>
+            <Image src="/images/highway.jpg" alt="Black sedan on a highway at sunset" fill sizes="(max-width: 900px) 100vw, 60vw" />
+          </div>
         </div>
-        <div className={s.pricingBody}>
+        <div className={s.pricingBody} data-reveal>
           <p className={s.labelDark}>Pricing</p>
           <h2>New York to Philadelphia. ${q.mob}.</h2>
           <p className={s.bodyDark}>
             Same Black SUV, same trip: ${cheapest - q.mob} under Lyft and ${q.uber - q.mob} under Uber.
             Before every quote we check both apps and price 10% under the cheaper one.
           </p>
-          <div className={s.bars}>
+          <div className={s.bars} data-reveal="bars">
             {bars.map((b) => (
               <div key={b.name} className={b.us ? `${s.bar} ${s.barUs}` : s.bar}>
-                <div className={s.barHead}><span>{b.name}</span><b>${b.price}</b></div>
+                <div className={s.barHead}><span>{b.name}</span><b data-count={b.price}>{`$${b.price}`}</b></div>
                 <div className={s.barTrack}><span style={{ width: `${(b.price / maxPrice) * 100}%` }} /></div>
               </div>
             ))}
@@ -147,70 +176,73 @@ export default function Home() {
       </section>
 
       {/* EXPERIENCE */}
-      <section className={s.experience}>
-        <Image src="/images/chauffeur.jpg" alt="Chauffeur driving, seen from the back seat" fill sizes="100vw"
-          className={s.expImg} />
-        <div className={s.expShade} />
-        <div className={s.expBody}>
-          <p className={s.label}>The ride</p>
-          <h2>Sit back.<br />We&apos;ve got the road.</h2>
-          <dl>
-            <div><dt>Professional drivers</dt><dd>Experienced, discreet and on time. They know the city and the corridor.</dd></div>
-            <div><dt>Live tracking</dt><dd>A private link shows your car on the map from the moment it sets off.</dd></div>
-            <div><dt>Clean, quiet cars</dt><dd>Spotless inside and out, with a fare that never changes on the way.</dd></div>
-          </dl>
+      <section className={s.experience} data-pin>
+        <div className={s.expStick}>
+          <Image src="/images/chauffeur.jpg" alt="Chauffeur driving, seen from the back seat" fill sizes="100vw"
+            className={s.expImg} />
+          <div className={s.expShade} />
+          <div className={s.expBody}>
+            <p className={s.label}>The ride</p>
+            <h2>Sit back.<br />We&apos;ve got the road.</h2>
+            <dl>
+              {ride.map((x) => (
+                <div key={x.t} data-pin-item><dt>{x.t}</dt><dd>{x.d}</dd></div>
+              ))}
+            </dl>
+          </div>
         </div>
       </section>
 
       {/* HOW IT WORKS */}
       <section id="how" className={s.section}>
-        <div className={s.how}>
-          <div>
-            <p className={s.label}>How it works</p>
-            <h2>Booked in one text thread.</h2>
-            <ol className={s.steps}>
-              <li><b>Send your trip</b><span>Pickup, drop-off and time. Text us, call, or use the form.</span></li>
-              <li><b>Get one price</b><span>We reply with your car and a fixed fare, 10% under the cheapest app.</span></li>
-              <li><b>Ride</b><span>Reply YES. Your live link arrives when the driver sets off.</span></li>
-            </ol>
-          </div>
-          <div className={s.phone}>
-            <div className={s.phoneBar}>
-              <span className={s.avatar}><Logo size={14} /></span>
-              <span><b>Mob</b><small>{site.phone}</small></span>
-            </div>
-            <div className={s.thread}>
-              {thread.map((m, i) => <p key={i} className={m.me ? s.me : s.them}>{m.text}</p>)}
-              <div className={s.linkCard}>
-                <span className={s.linkMap} aria-hidden><i /></span>
-                <span><b>Your driver is on the way</b><small><i className={s.liveDot} /> Live location · Black SUV</small></span>
-              </div>
-            </div>
-            <p className={s.phoneNote}>Example conversation</p>
-          </div>
-        </div>
+        <HowItWorks thread={thread} />
       </section>
 
       {/* CITY */}
       <section className={s.city}>
-        <Image src="/images/philly-city-hall.jpg" alt="Broad Street and City Hall, Philadelphia, at night" fill sizes="100vw"
-          className={s.cityImg} />
+        <div className={s.photo} data-parallax>
+          <Image src="/images/philly-city-hall.jpg" alt="Broad Street and City Hall, Philadelphia, at night" fill sizes="100vw"
+            className={s.cityImg} />
+        </div>
         <div className={s.cityShade} />
         <div className={s.cityBody}>
           <p className={s.label}>Where we drive</p>
           <h2>Philadelphia, New York<br />and everywhere between.</h2>
           <div className={s.services}>
-            {services.map((x) => (
-              <div key={x.t}><b>{x.t}</b><span>{x.d}</span></div>
+            {services.map((x, i) => (
+              <div key={x.t} data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties}><b>{x.t}</b><span>{x.d}</span></div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* ROUTES */}
+      <section id="routes" className={s.routesBand}>
+        <div className={s.routesIn}>
+          <div className={s.routesHead} data-reveal>
+            <div>
+              <p className={s.labelDark}>Popular routes</p>
+              <h2>Black car service from Philadelphia to New York, New Jersey and Delaware.</h2>
+            </div>
+            <p className={s.bodyDark}>
+              Ride to and from Philadelphia International Airport, across Center City and the suburbs, or
+              further out to New York City, Newark, JFK and LaGuardia. Every trip is a black car with a
+              professional driver, and tolls are already in your price.
+            </p>
+          </div>
+          <RouteList />
+          <dl className={s.areas}>
+            {areas.map((a, i) => (
+              <div key={a.name} data-reveal style={{ "--d": `${i * 90}ms` } as React.CSSProperties}><dt>{a.name}</dt><dd>{a.places}</dd></div>
+            ))}
+          </dl>
         </div>
       </section>
 
       {/* BOOK */}
       <section id="book" className={s.section}>
         <div className={s.book}>
-          <div>
+          <div data-reveal>
             <p className={s.label}>Book</p>
             <h2>Get your price.</h2>
             <p className={s.body}>
@@ -226,12 +258,26 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section id="faq" className={`${s.section} ${s.faqSection}`}>
+        <div className={s.faq}>
+          <h2 data-reveal>Questions before you ride.</h2>
+          <div>
+            {faq.map((f, i) => (
+              <details key={f.q} data-reveal style={{ "--d": `${i * 50}ms` } as React.CSSProperties}><summary>{f.q}</summary><p>{f.a}</p></details>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* FINAL */}
       <section className={s.final}>
-        <Image src="/images/philly-skyline.jpg" alt="Philadelphia skyline at dusk with traffic light trails" fill sizes="100vw"
-          className={s.finalImg} />
+        <div className={s.photo} data-parallax>
+          <Image src="/images/philly-skyline.jpg" alt="Philadelphia skyline at dusk with traffic light trails" fill sizes="100vw"
+            className={s.finalImg} />
+        </div>
         <div className={s.finalShade} />
-        <div className={s.finalBody}>
+        <div className={s.finalBody} data-reveal>
           <h2>Your car is ready when you are.</h2>
           <div className={s.finalActions}>
             <a href="#book" className={s.btn}>Book a ride</a>
@@ -246,12 +292,14 @@ export default function Home() {
           <nav>
             <a href="#fleet">Fleet</a>
             <a href="#pricing">Pricing</a>
+            <a href="#routes">Routes</a>
             <a href="#how">How it works</a>
+            <a href="#faq">FAQ</a>
             <a href="#book">Book</a>
           </nav>
         </div>
         <div className={s.footBottom}>
-          <span>Private chauffeur service · {site.city}, New York and between</span>
+          <span>Black car service · {site.city}, New York, New Jersey and Delaware</span>
           <span>© {new Date().getFullYear()} Mob</span>
         </div>
       </footer>

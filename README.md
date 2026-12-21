@@ -30,6 +30,14 @@ npm run dev      # http://localhost:3000
 
 Or from the terminal: `npx vercel` (preview) and `npx vercel --prod`.
 
+## SEO
+
+Everything is in `lib/seo.ts`: title, description, keywords, routes, service areas, FAQ and the
+structured data Google reads. `/sitemap.xml` and `/robots.txt` are generated.
+
+- Set `NEXT_PUBLIC_SITE_URL` in Vercel (for example `https://yourdomain.com`) and redeploy.
+- After launch, add the domain in Google Search Console and submit `/sitemap.xml`.
+
 ## Before going live
 
 - `lib/site.ts`: replace the placeholder phone number and email.

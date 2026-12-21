@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 
 type QuoteRequest = {
   name?: string; phone?: string; pickup?: string; dropoff?: string; when?: string;
-  vehicle?: string; trip?: string; hours?: string; passengers?: string;
+  vehicle?: string; trip?: string; hours?: string; passengers?: string; notes?: string;
 };
 
 const clean = (v: unknown, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -30,6 +30,7 @@ export async function POST(req: Request) {
     trip: clean(body.trip, 40),
     hours: clean(body.hours, 4),
     passengers: clean(body.passengers, 4),
+    notes: clean(body.notes, 400),
     source: "website",
     receivedAt: new Date().toISOString(),
   };

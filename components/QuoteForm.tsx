@@ -110,12 +110,12 @@ export function QuoteForm({ theme = "dark", title = "Get a quote" }: { theme?: "
         {trip === "Hourly" ? (
           <label className={styles.field}>
             <span>Hours</span>
-            <input name="hours" type="number" min={1} max={24} defaultValue={3} required />
+            <input name="hours" type="number" min={2} max={12} defaultValue={3} required />
           </label>
         ) : (
           <label className={styles.field}>
             <span>Passengers</span>
-            <input name="passengers" type="number" min={1} max={12} defaultValue={1} />
+            <input name="passengers" type="number" min={1} max={6} defaultValue={1} />
           </label>
         )}
       </div>
@@ -129,6 +129,11 @@ export function QuoteForm({ theme = "dark", title = "Get a quote" }: { theme?: "
           <input name="phone" type="tel" required autoComplete="tel" placeholder="We text your quote" />
         </label>
       </div>
+
+      <label className={styles.field}>
+        <span>Flight number or notes (optional)</span>
+        <input name="notes" maxLength={400} placeholder="AA 1847, extra stop, car seat…" />
+      </label>
 
       {status === "error" && <p className={styles.error}>{error}</p>}
       <button className={styles.submit} disabled={status === "sending"}>
